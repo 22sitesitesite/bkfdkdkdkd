@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>99 Nights in the Forest - Класи</title>
+   <script src="https://cdn.tailwindcss.com"></script>
+   <script>
+       tailwind.config = {
+           darkMode: 'class',
+           theme: {
+               extend: {
+                   colors: {
+                       night: '#0f172a',
+                       forest: '#14532d',
+                       darkforest: '#052e16',
+                       diamond: '#0ea5e9',
+                       fire: '#f97316',
+                       mythic: '#a855f7',
+                       legendary: '#eab308'
+                   },
+                   fontFamily: {
+                       sans: ['Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+                       mono: ['Courier New', 'Courier', 'monospace'],
+                   },
+                   backgroundImage: {
+                       'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                   }
+               }
+           }
+       }
+   </script>
+   <style>
+       body {
+           background-color: #020617;
+           color: #e2e8f0;
+           position: relative;
+       }
+
+
+       /* Додаємо напівпрозору картинку через псевдо-елемент */
+       body::before {
+           content: "";
+           position: fixed;
+           top: 0;
+           left: 0;
+           width: 100%;
+           height: 100%;
+           background-image: url('https://cdn-0001.qstv.on.epicgames.com/YzJpQIHLYRGRITTEyX/image/lobby.jpeg');
+           background-size: cover;
+           background-position: center;
+           background-attachment: fixed;
+           opacity: 0.4; /* Налаштування прозорості (0.4 = 40% видимості) */
+           z-index: -1;
+           filter: grayscale(30%) contrast(120%); /* Трохи стилізації для атмосфери */
+       }
+      
+       .class-card {
+           transition: all 0.3s ease;
+           border: 1px solid rgba(255,255,255,0.1);
+           cursor: pointer;
+       }
+      
+       .class-card:hover {
+           transform: translateY(-5px);
+           border-color: rgba(14, 165, 233, 0.5);
+           box-shadow: 0 10px 30px -10px rgba(14, 165, 233, 0.3);
+       }
+
+
+       /* Стиль для вибраної картки */
+       .class-card.selected {
+           border-color: #0ea5e9;
+           box-shadow: 0 0 20px rgba(14, 165, 233, 0.6);
+           transform: scale(1.05);
+           z-index: 10;
+       }
+
+
+       /* Ефект "глюку" для рідкісних класів */
+       .glitch-text:hover {
+           animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+           color: #f43f5e;
+       }
+
+
+       @keyframes glitch {
+           0% { transform: translate(0) }
+           20% { transform: translate(-2px, 2px) }
+           40% { transform: translate(-2px, -2px) }
+           60% { transform: translate(2px, 2px) }
+           80% { transform: translate(2px, -2px) }
+           100% { transform: translate(0) }
+       }
+      
+       /* Стилізація скролбару */
+       ::-webkit-scrollbar {
+           width: 10px;
+       }
+       ::-webkit-scrollbar-track {
+           background: #0f172a;
+       }
+       ::-webkit-scrollbar-thumb {
+           background: #334155;
+           border-radius: 5px;
+       }
+       ::-webkit-scrollbar-thumb:hover {
+           background: #475569;
+       }
+
+
+       /* Анімація модального вікна */
+       .modal-enter {
+           animation: modalFadeIn 0.3s ease-out forwards;
+       }
+       @keyframes modalFadeIn {
+           from { opacity: 0; transform: scale(0.9); }
+           to { opacity: 1; transform: scale(1); }
+       }
+
+
+       /* Анімація появи галочки */
+       @keyframes popIn {
+           0% { transform: scale(0); opacity: 0; }
+           70% { transform: scale(1.2); opacity: 1; }
+           100% { transform: scale(1); opacity: 1; }
+       }
+       .animate-pop-in {
+           animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+       }
+   </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+
+   <!-- Головний банер (Hero) -->
+   <header class="relative overflow-hidden pt-10 pb-4">
+       <div class="relative z-10 max-w-7xl mx-auto px-4 text-center flex flex-col items-center">
+           <!-- Зображення банера -->
+           <img src="https://i.postimg.cc/BvXGMCxM/6bee82ce95e47fea0560771a0a8ec2a5-fgraphic.png" alt="99 Nights Banner" class="w-full max-w-md mx-auto mb-2 drop-shadow-2xl hover:scale-105 transition-transform duration-500">
+           <!-- Updated text to Neon Blue (text-diamond) -->
+           <p class="text-diamond font-bold text-sm animate-pulse mt-2 drop-shadow-[0_0_8px_rgba(14,165,233,0.8)]">Choose 2 classes to start</p>
+       </div>
+   </header>
+
+
+   <!-- Сітка класів -->
+   <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-10 w-full">
+       <div class="flex flex-wrap justify-center gap-6" id="class-grid">
+          
+           <!-- Engineer (Hot Proposition) - Festive Background with Snowflakes -->
+           <div class="class-card w-full sm:w-72 aspect-square bg-slate-900/80 rounded-none overflow-hidden group combat flex flex-col backdrop-blur-sm" onclick="toggleCard(this)">
+               <!-- Змінено фон на святковий градієнт -->
+               <div class="flex-grow bg-gradient-to-br from-red-900/90 via-green-900/50 to-slate-900/80 flex items-center justify-center relative pointer-events-none">
+                   <!-- SNOWFLAKES -->
+                   <span class="absolute top-4 left-4 text-white/20 text-2xl animate-pulse">❄</span>
+                   <span class="absolute bottom-8 right-6 text-white/10 text-xl">❅</span>
+                   <span class="absolute top-1/2 left-2 text-white/15 text-sm">❆</span>
+                   <span class="absolute top-6 right-16 text-white/20 text-lg">❄</span>
+                  
+                   <img src="https://i.postimg.cc/d3k2636w/2092ba03-3e95-4673-955d-deb0c2468c40-kopia.png" alt="Hot" class="absolute top-2 right-2 w-14 h-14 object-contain drop-shadow-[0_0_8px_rgba(239,68,68,0.8)] animate-pulse z-10">
+                   <img src="https://i.postimg.cc/Jnf2LfGB/1.png" alt="Engineer" class="h-48 w-auto object-contain drop-shadow-lg group-hover:scale-110 transition-transform duration-300 relative z-0">
+               </div>
+               <div class="p-4 text-center bg-slate-900/50 pointer-events-none">
+                   <h3 class="text-xl font-bold text-white">Engineer</h3>
+               </div>
+           </div>
+
+
+           <!-- Cyborg (Hot Proposition) -->
+           <div class="class-card w-full sm:w-72 aspect-square bg-slate-900/80 rounded-none overflow-hidden group combat flex flex-col backdrop-blur-sm" onclick="toggleCard(this)">
+               <div class="flex-grow bg-gradient-to-br from-cyan-900/80 to-slate-900/80 flex items-center justify-center relative pointer-events-none">
+                   <img src="https://i.postimg.cc/d3k2636w/2092ba03-3e95-4673-955d-deb0c2468c40-kopia.png" alt="Hot" class="absolute top-2 right-2 w-14 h-14 object-contain drop-shadow-[0_0_8px_rgba(239,68,68,0.8)] animate-pulse">
+                   <img src="https://i.postimg.cc/T1TH1rJT/kk.png" alt="Cyborg" class="h-48 w-auto object-contain drop-shadow-lg group-hover:scale-110 transition-transform duration-300">
+               </div>
+               <div class="p-4 text-center bg-slate-900/50 pointer-events-none">
+                   <h3 class="text-xl font-bold text-white">Cyborg</h3>
+               </div>
+           </div>
+
+
+           <!-- Necromancer -->
+           <div class="class-card w-full sm:w-72 aspect-square bg-slate-900/80 rounded-none overflow-hidden group support flex flex-col backdrop-blur-sm" onclick="toggleCard(this)">
+               <div class="flex-grow bg-gradient-to-br from-emerald-900/80 to-slate-900/80 flex items-center justify-center relative pointer-events-none">
+                   <img src="https://i.postimg.cc/BQK1bdtC/Znimok-ekrana-2026-01-14-o-20-40-43.png" alt="Necromancer" class="h-48 w-auto object-contain drop-shadow-lg group-hover:scale-110 transition-transform duration-300">
+               </div>
+               <div class="p-4 text-center bg-slate-900/50 pointer-events-none">
+                   <h3 class="text-xl font-bold text-white">Necromancer</h3>
+               </div>
+           </div>
+
+
+           <!-- Santa's Helper - Festive Background with Snowflakes -->
+           <div class="class-card w-full sm:w-72 aspect-square bg-slate-900/80 rounded-none overflow-hidden group gathering flex flex-col backdrop-blur-sm" onclick="toggleCard(this)">
+               <!-- Змінено фон на святковий градієнт -->
+               <div class="flex-grow bg-gradient-to-br from-green-800/90 to-red-900/80 flex items-center justify-center relative pointer-events-none">
+                   <!-- SNOWFLAKES -->
+                   <span class="absolute top-6 left-8 text-white/20 text-xl animate-pulse">❄</span>
+                   <span class="absolute bottom-4 left-4 text-white/15 text-2xl">❆</span>
+                   <span class="absolute top-1/4 right-4 text-white/10 text-lg">❅</span>
+                  
+                   <img src="https://i.postimg.cc/XJ6n2znn/u.png" alt="Santa's Helper" class="h-48 w-auto object-contain drop-shadow-lg group-hover:scale-110 transition-transform duration-300 relative z-0">
+               </div>
+               <div class="p-4 text-center bg-slate-900/50 pointer-events-none">
+                   <h3 class="text-xl font-bold text-white">Santa's Helper</h3>
+               </div>
+           </div>
+
+
+           <!-- Big Game Hunter -->
+           <div class="class-card w-full sm:w-72 aspect-square bg-slate-900/80 rounded-none overflow-hidden group all flex flex-col backdrop-blur-sm" onclick="toggleCard(this)">
+               <div class="flex-grow bg-gradient-to-br from-slate-700/80 to-slate-900/80 flex items-center justify-center relative pointer-events-none">
+                   <img src="https://i.postimg.cc/wj52yt3W/Znimok-ekrana-2026-01-14-o-20-40-43-kopia.png" alt="Big Game Hunter" class="h-48 w-auto object-contain drop-shadow-lg group-hover:scale-110 transition-transform duration-300">
+               </div>
+               <div class="p-4 text-center bg-slate-900/50 pointer-events-none">
+                   <h3 class="text-xl font-bold text-white">Big Game Hunter</h3>
+               </div>
+           </div>
+
+
+            <!-- Vampire (Hot Proposition) -->
+            <div class="class-card w-full sm:w-72 aspect-square bg-slate-900/80 rounded-none overflow-hidden group combat flex flex-col backdrop-blur-sm" onclick="toggleCard(this)">
+               <div class="flex-grow bg-gradient-to-br from-orange-900/80 to-slate-900/80 flex items-center justify-center relative pointer-events-none">
+                   <img src="https://i.postimg.cc/d3k2636w/2092ba03-3e95-4673-955d-deb0c2468c40-kopia.png" alt="Hot" class="absolute top-2 right-2 w-14 h-14 object-contain drop-shadow-[0_0_8px_rgba(239,68,68,0.8)] animate-pulse">
+                   <img src="https://i.postimg.cc/J45KtDsh/1762521681041.png" alt="Vampire" class="h-48 w-auto object-contain drop-shadow-lg group-hover:scale-110 transition-transform duration-300">
+               </div>
+               <div class="p-4 text-center bg-slate-900/50 pointer-events-none">
+                   <h3 class="text-xl font-bold text-white">Vampire</h3>
+               </div>
+           </div>
+
+
+            <!-- Gifting Elf (Hot Proposition) - Festive Background with Snowflakes -->
+            <div class="class-card w-full sm:w-72 aspect-square bg-slate-900/80 rounded-none overflow-hidden group combat flex flex-col backdrop-blur-sm" onclick="toggleCard(this)">
+               <!-- Змінено фон на святковий градієнт -->
+               <div class="flex-grow bg-gradient-to-br from-red-700/90 to-green-800/90 flex items-center justify-center relative pointer-events-none">
+                   <!-- SNOWFLAKES -->
+                   <span class="absolute top-3 left-10 text-white/20 text-sm">❅</span>
+                   <span class="absolute bottom-6 right-10 text-white/25 text-xl animate-pulse">❄</span>
+                   <span class="absolute top-1/2 left-4 text-white/10 text-lg">❆</span>
+                   <span class="absolute bottom-2 left-1/2 text-white/15 text-base">❄</span>
+
+
+                   <img src="https://i.postimg.cc/d3k2636w/2092ba03-3e95-4673-955d-deb0c2468c40-kopia.png" alt="Hot" class="absolute top-2 right-2 w-14 h-14 object-contain drop-shadow-[0_0_8px_rgba(239,68,68,0.8)] animate-pulse z-10">
+                   <img src="https://i.postimg.cc/k5g7LbbR/l.png" alt="Gifting Elf" class="h-48 w-auto object-contain drop-shadow-lg group-hover:scale-110 transition-transform duration-300 relative z-0">
+               </div>
+               <div class="p-4 text-center bg-slate-900/50 pointer-events-none">
+                   <h3 class="text-xl font-bold text-white">Gifting Elf</h3>
+               </div>
+           </div>
+
+
+           <!-- Witch (Hot Proposition) -->
+           <div class="class-card w-full sm:w-72 aspect-square bg-slate-900/80 rounded-none overflow-hidden group gathering flex flex-col backdrop-blur-sm" onclick="toggleCard(this)">
+               <div class="flex-grow bg-gradient-to-br from-purple-900/80 to-slate-900/80 flex items-center justify-center relative pointer-events-none">
+                   <img src="https://i.postimg.cc/d3k2636w/2092ba03-3e95-4673-955d-deb0c2468c40-kopia.png" alt="Hot" class="absolute top-2 right-2 w-14 h-14 object-contain drop-shadow-[0_0_8px_rgba(239,68,68,0.8)] animate-pulse">
+                   <img src="https://i.postimg.cc/fT82BSMS/j.png" alt="Witch" class="h-48 w-auto object-contain drop-shadow-lg group-hover:scale-110 transition-transform duration-300">
+               </div>
+               <div class="p-4 text-center bg-slate-900/50 pointer-events-none">
+                   <h3 class="text-xl font-bold text-white">Witch</h3>
+               </div>
+           </div>
+
+
+       </div>
+   </main>
+
+
+   <!-- Modal for Nickname -->
+   <div id="nickname-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center">
+       <div class="bg-slate-900/90 border border-diamond/30 p-8 rounded-none max-w-md w-full text-center shadow-[0_0_50px_rgba(14,165,233,0.2)] modal-enter relative">
+           <!-- Close button for correction -->
+           <button onclick="closeModal()" class="absolute top-2 right-2 text-slate-500 hover:text-white">
+               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+           </button>
+
+
+           <div class="mb-6">
+               <!-- Логотип видалено, як ви просили -->
+              
+               <!-- Контейнер для обраних класів -->
+               <div id="selected-classes-preview" class="flex justify-center items-center gap-6 mb-6">
+                   <!-- Картинки додаються через JS -->
+               </div>
+
+
+               <!-- Текст "Almost Ready!" прибрано -->
+               <p class="text-diamond text-sm font-mono tracking-widest border-t border-b border-diamond/20 py-2">2 CLASSES SELECTED</p>
+           </div>
+          
+           <div class="space-y-4">
+               <label for="nickname" class="block text-slate-300 font-medium">Enter your 99 night in the Forest nickname</label>
+               <input type="text" id="nickname" class="w-full bg-slate-800 border border-slate-700 text-white px-4 py-3 rounded-none focus:outline-none focus:border-diamond focus:ring-1 focus:ring-diamond placeholder-slate-500 transition-all text-center" placeholder="Nickname...">
+              
+               <!-- Додано id="send-btn" та onclick="submitNickname()" -->
+               <button id="send-btn" onclick="submitNickname()" class="w-full bg-diamond hover:bg-cyan-400 text-black font-bold py-3 px-4 rounded-none transition-all hover:shadow-[0_0_20px_rgba(14,165,233,0.5)] transform active:scale-95 mt-4 flex justify-center items-center gap-2">
+                   Send
+               </button>
+           </div>
+       </div>
+   </div>
+
+
+   <!-- Status Modal (Loading / Success) -->
+   <div id="status-modal" class="fixed inset-0 bg-black/95 backdrop-blur-md z-[60] hidden items-center justify-center transition-opacity duration-300">
+       <div class="text-center w-full">
+           <!-- Content will be injected by JS -->
+           <div id="status-content" class="flex flex-col items-center justify-center p-10">
+               <!-- Spinner or Checkmark -->
+           </div>
+       </div>
+   </div>
+
+
+   <footer class="bg-black/80 py-8 border-t border-slate-800 mt-auto">
+       <div class="max-w-7xl mx-auto px-4 text-center">
+          
+       </div>
+   </footer>
+
+
+   <script>
+       let selectedCount = 0;
+       const modal = document.getElementById('nickname-modal');
+       const statusModal = document.getElementById('status-modal');
+       const statusContent = document.getElementById('status-content');
+
+
+       function toggleCard(card) {
+           if (card.classList.contains('selected')) {
+               card.classList.remove('selected', 'ring-4', 'ring-diamond');
+               selectedCount--;
+           } else {
+               if (selectedCount < 2) {
+                   card.classList.add('selected', 'ring-4', 'ring-diamond');
+                   selectedCount++;
+               }
+           }
+
+
+           if (selectedCount === 2) {
+               updateModalImages();
+               setTimeout(() => {
+                   modal.classList.remove('hidden');
+                   modal.classList.add('flex');
+               }, 300);
+           }
+       }
+
+
+       function updateModalImages() {
+           const previewContainer = document.getElementById('selected-classes-preview');
+           previewContainer.innerHTML = '';
+          
+           const selectedCards = document.querySelectorAll('.class-card.selected');
+          
+           selectedCards.forEach(card => {
+               const originalImg = card.querySelector('img:not([alt="Hot"])');
+              
+               if (originalImg) {
+                   const imgClone = originalImg.cloneNode();
+                   imgClone.className = "w-24 h-24 object-contain drop-shadow-[0_0_15px_rgba(14,165,233,0.4)] border-2 border-slate-700 bg-slate-900/80 p-2 transform hover:scale-110 transition duration-300";
+                   previewContainer.appendChild(imgClone);
+               }
+           });
+       }
+
+
+       // Оновлена функція з окремим модальним вікном
+       function submitNickname() {
+           const input = document.getElementById('nickname');
+          
+           // Проста валідація
+           if (!input.value.trim()) {
+               input.classList.add('border-red-500', 'ring-1', 'ring-red-500');
+               setTimeout(() => input.classList.remove('border-red-500', 'ring-1', 'ring-red-500'), 2000);
+               return;
+           }
+
+
+           // 1. Закриваємо модальне вікно з нікнеймом
+           closeModal();
+          
+           // 2. Відкриваємо статус-модальне вікно (Завантаження)
+           statusModal.classList.remove('hidden');
+           statusModal.classList.add('flex');
+          
+           // Відображаємо спінер завантаження
+           statusContent.innerHTML = `
+               <div class="relative w-24 h-24 mb-6">
+                   <div class="absolute top-0 left-0 w-full h-full border-4 border-diamond/30 rounded-full"></div>
+                   <div class="absolute top-0 left-0 w-full h-full border-4 border-t-diamond rounded-full animate-spin"></div>
+               </div>
+               <h2 class="text-2xl text-white font-bold tracking-widest animate-pulse font-mono">LOADING...</h2>
+           `;
+
+
+           // Імітація запиту на сервер
+           setTimeout(() => {
+               // 3. Стан успіху (Success) - окремо, в цьому ж вікні
+               statusContent.innerHTML = `
+                   <div class="w-24 h-24 rounded-full bg-green-500/10 flex items-center justify-center mb-6 border-2 border-green-500 shadow-[0_0_50px_rgba(34,197,94,0.3)] animate-pop-in">
+                       <svg class="w-12 h-12 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                   </div>
+                   <h2 class="text-4xl text-green-500 font-bold tracking-widest font-mono drop-shadow-[0_0_10px_rgba(34,197,94,0.5)]">SUCCESS!</h2>
+               `;
+
+
+               // Закриття статус-вікна і скидання через 2 секунди
+               setTimeout(() => {
+                   statusModal.classList.remove('flex');
+                   statusModal.classList.add('hidden');
+                  
+                   // Скидання стану
+                   input.value = '';
+                   const selectedCards = document.querySelectorAll('.class-card.selected');
+                   selectedCards.forEach(c => c.classList.remove('selected', 'ring-4', 'ring-diamond'));
+                   selectedCount = 0;
+               }, 2000);
+              
+           }, 1500); // 1.5 сек завантаження
+       }
+
+
+       function closeModal() {
+           modal.classList.remove('flex');
+           modal.classList.add('hidden');
+       }
+   </script>
+</body>
+</html>
+
